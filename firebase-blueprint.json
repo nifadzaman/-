@@ -1,0 +1,64 @@
+{
+  "entities": {
+    "SvgTemplate": {
+      "title": "SvgTemplate",
+      "description": "A user-saved reusable SVG design template with editable text layers and default export background.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the template owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Human-readable template name (1 to 80 characters)."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["BADGE", "POSTER", "CARD", "ICON", "SOCIAL", "CUSTOM"],
+          "description": "Template category for filtering."
+        },
+        "svgCode": {
+          "type": "string",
+          "description": "Raw SVG XML markup (10 to 250000 characters)."
+        },
+        "defaultBgHex": {
+          "type": "string",
+          "description": "Default export background color (#RRGGBB, #AARRGGBB, or TRANSPARENT)."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Whether the template is starred by the owner."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp; clients must submit FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp; clients must submit FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "category",
+        "svgCode",
+        "defaultBgHex",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/templates/{templateId}": {
+      "schema": {
+        "$ref": "#/entities/SvgTemplate"
+      },
+      "description": "Private user-scoped library of saved SVG templates."
+    }
+  }
+}

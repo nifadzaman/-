@@ -1,0 +1,108 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny all reads and writes by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidCategory(category) {
+      return category is string && category in ['BADGE', 'POSTER', 'CARD', 'ICON', 'SOCIAL', 'CUSTOM'];
+    }
+
+    function isValidBgHex(bg) {
+      return bg is string && (bg == 'TRANSPARENT' || bg.matches('^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$'));
+    }
+
+    function isValidSvgTemplate(data, ownerUid) {
+      return data.userId is string &&
+             data.userId == ownerUid &&
+             data.title is string &&
+             data.title.size() >= 1 &&
+             data.title.size() <= 80 &&
+             isValidCategory(data.category) &&
+             data.svgCode is string &&
+             data.svgCode.size() >= 10 &&
+             data.svgCode.size() <= 250000 &&
+             isValidBgHex(data.defaultBgHex) &&
+             data.favorite is bool &&
+             data.createdAt is timestamp &&
+             data.createdAt <= request.time &&
+             data.updatedAt is timestamp &&
+             data.updatedAt <= request.time;
+    }
+
+    match /users/{userId}/templates/{templateId} {
+      // Owner-isolated reads; list relies purely on the {userId} wildcard (never existing()).
+      allow get: if isOwner(userId) && isValidId(templateId);
+      allow list: if isOwner(userId);
+
+      // CREATE: strict schema, key allowlist, ownership, and timestamp bounds (no @DocumentId 'id' field).
+      allow create: if isOwner(userId) &&
+                       isValidId(templateId) &&
+                       incoming().keys().hasAll([
+                         'userId',
+                         'title',
+                         'category',
+                         'svgCode',
+                         'defaultBgHex',
+                         'favorite',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId',
+                         'title',
+                         'category',
+                         'svgCode',
+                         'defaultBgHex',
+                         'favorite',
+                         'createdAt',
+                         'updatedAt'
+                       ]) &&
+                       isValidSvgTemplate(incoming(), userId);
+
+      // UPDATE: validate projected post-write document, protect immutable fields, restrict mutable keys.
+      allow update: if isOwner(userId) &&
+                       isValidId(templateId) &&
+                       isValidSvgTemplate(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         // Action: Edit template content or metadata
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'title',
+                           'category',
+                           'svgCode',
+                           'defaultBgHex',
+                           'favorite',
+                           'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(templateId);
+    }
+  }
+}

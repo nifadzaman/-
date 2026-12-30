@@ -1,3 +1,37 @@
 <resources>
     <string name="app_name">VectorSnap</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_templates">Templates</string>
+    <string name="nav_export">Export</string>
+    <string name="tab_text">Text</string>
+    <string name="tab_code">SVG Code</string>
+    <string name="action_save_template">Save Template</string>
+    <string name="action_update_template">Update Saved</string>
+    <string name="action_download">Save Photo</string>
+    <string name="action_share">Share Photo</string>
+    <string name="action_copy_svg">Copy SVG</string>
+    <string name="action_paste_svg">Paste</string>
+    <string name="action_format_svg">Format</string>
+    <string name="action_add_text">Add Text</string>
+    <string name="action_sign_in_google">Sign in with Google</string>
+    <string name="action_sign_out">Sign out</string>
+    <string name="cd_app_logo">VectorSnap logo</string>
+    <string name="cd_svg_preview">Live SVG preview</string>
+    <string name="cd_toggle_bg">Toggle preview backdrop</string>
+    <string name="cd_account_menu">Account options</string>
+    <string name="cd_favorite_template">Toggle favorite</string>
+    <string name="cd_delete_template">Delete template</string>
+    <string name="cd_duplicate_template">Duplicate template</string>
+    <string name="cd_delete_text_node">Remove text layer</string>
+    <string name="cd_clear_search">Clear search</string>
+    <string name="cd_close_dialog">Close</string>
+    <string name="cd_zoom_toggle">Expand preview</string>
+    <string name="cd_export_preview">Export preview image</string>
+    <string name="empty_templates_title">No saved templates yet</string>
+    <string name="empty_templates_body">Design in Studio and tap Save Template to sync reusable SVGs to your cloud library.</string>
+    <string name="empty_text_layers_title">No text layers detected</string>
+    <string name="empty_text_layers_body">Add a live text overlay below or paste SVG code containing &lt;text&gt; elements.</string>
+    <string name="auth_headline">Precision SVG Studio</string>
+    <string name="auth_subtitle">Paste vector code, edit text live, save reusable templates to the cloud, and export crisp photos in one tap.</string>
+    <string name="auth_footer">Your templates stay private and synced to your Google account.</string>
 </resources>
