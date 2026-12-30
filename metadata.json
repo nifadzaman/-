@@ -1,0 +1,6 @@
+{
+  "name": "VectorSnap",
+  "description": "Convert SVG code to downloadable PNG/JPEG photos with live text editing and saved cloud templates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
